@@ -1,0 +1,46 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.inicial {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.intermedio {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.avanzado {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.maniana {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.tarde {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.noche {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.neutra {
+  background: #e2e8f0;
+  color: #334155;
+}

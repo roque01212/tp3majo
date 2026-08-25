@@ -1,0 +1,13 @@
+.app {
+  min-height: 100svh;
+  background:
+    linear-gradient(135deg, rgba(57, 91, 199, 0.12), transparent 34%),
+    linear-gradient(315deg, rgba(26, 163, 133, 0.14), transparent 36%), #f7f8fb;
+  color: #1f2937;
+}
+
+.contenido {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
