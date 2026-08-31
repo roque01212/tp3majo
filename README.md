@@ -1,18 +1,14 @@
-# TP 13 - Cartelera de comisiones
+# TP - Login con Supabase Auth y CRUD
 
-Trabajo practico de React con componentes, props, renderizado condicional y estado en `App`.
+La tabla `comentarios` utiliza RLS: SELECT permite leer a usuarios autenticados, INSERT permite crear comentarios propios, UPDATE permite editar únicamente los propios y DELETE permite borrar únicamente los propios. Si se elimina una política, Supabase bloquea esa operación aunque la interfaz intente realizarla. También se comprobó desde SQL Editor que un usuario sin sesión no puede insertar comentarios.
 
-## Estructura
+## Ejecutar el proyecto
 
-- `src/datos.js`: contiene el arreglo inicial de comisiones.
-- `src/App.jsx`: guarda el estado, filtra los datos y actualiza las inscripciones.
-- `src/componentes/`: contiene un componente por archivo.
-- Los estilos estan hechos con archivos `.module.css`.
+```bash
+npm install
+npm run dev
+```
 
-## Justificacion de SinResultados
+## Row Level Security (RLS)
 
-Resolvi el caso sin resultados con un ternario en `App` porque ese componente ya conoce el arreglo filtrado. Asi `ListaComisiones` queda dedicada solamente a recorrer con `.map()` y dibujar tarjetas cuando recibe datos.
-
-## Punto extra
-
-Tambien agregue un buscador por nombre de comision. Se combina con el filtro por turno encadenando dos `.filter()` sobre el mismo arreglo.
+La tabla `comentarios` utiliza RLS: SELECT permite leer a usuarios autenticados, INSERT permite crear comentarios propios, UPDATE permite editar únicamente los propios y DELETE permite borrar únicamente los propios. Si se elimina una política, Supabase bloquea la operación correspondiente. También se comprobó desde SQL Editor que un intento de INSERT usando el rol `anon` es rechazado por la política RLS.
