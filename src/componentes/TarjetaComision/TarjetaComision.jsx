@@ -1,9 +1,11 @@
 import Etiqueta from "../Etiqueta/Etiqueta";
 import styles from "./TarjetaComision.module.css";
+import ListaComentarios from "../ListaComentarios/ListaComentarios";
 
 function TarjetaComision({
   comision: { id, nombre, profe, cupo, inscriptos, turno, nivel },
   onInscribir,
+  sesion
 }) {
   const lugaresDisponibles = cupo - inscriptos;
   const sinCupo = inscriptos >= cupo;
@@ -22,7 +24,7 @@ function TarjetaComision({
       </div>
 
       <div className={styles.cupo}>
-        <span>
+        <span style={{color: `${lugaresDisponibles > 0 && lugaresDisponibles <= 3 && "red"}`}}>
           {inscriptos}/{cupo}
         </span>
         <p>
@@ -30,9 +32,7 @@ function TarjetaComision({
         </p>
       </div>
 
-      {lugaresDisponibles > 0 && lugaresDisponibles <= 3 && (
-        <p className={styles.aviso}>Últimos lugares</p>
-      )}
+     
 
       <button
         type="button"
@@ -42,6 +42,7 @@ function TarjetaComision({
       >
         Inscribirme
       </button>
+      <ListaComentarios sesion={sesion} comisionId={id}/>
     </article>
   );
 }

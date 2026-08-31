@@ -57,6 +57,30 @@
   font-weight: 700;
 }
 
+.botonCerrar {
+  padding: 10px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.botonCerrar:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.botonCerrar:active {
+  transform: scale(0.97);
+}
+
 @media (max-width: 720px) {
   .contenedor {
     align-items: stretch;
@@ -71,4 +95,17 @@
   .dato {
     min-width: 0;
   }
+  
+
+  .botonCerrar {
+    width: 100%;
+  }
 }
+
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+

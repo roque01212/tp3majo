@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { comisiones as datosIniciales } from "./datos";
 import Encabezado from "./componentes/Encabezado/Encabezado";
 import Filtros from "./componentes/Filtros/Filtros";
 import ListaComisiones from "./componentes/ListaComisiones/ListaComisiones";
 import SinResultados from "./componentes/SinRespuesta/SinResultados";
 import styles from "./App.module.css";
+import { cerrarSesion,suscribirseASesion } from "./services/auth";
+import { LoginPage } from "./pages/LoginPage/LoginPage";
 
 const titulo = "Cartelera de comisiones";
 
 function App() {
+  const [sesion, setSesion] = useState(null);
+
   const [comisiones, setComisiones] = useState(datosIniciales);
   const [turnoActivo, setTurnoActivo] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
@@ -37,12 +41,26 @@ function App() {
     );
   }
 
+
+    useEffect(() => {
+    const subscription = suscribirseASesion(setSesion);
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  if (!sesion) {
+    return <LoginPage />;
+  }
+
   return (
     <div className={styles.app}>
       <Encabezado
         titulo={titulo}
         totalComisiones={comisiones.length}
         totalDisponibles={totalDisponibles}
+        onCerrarSesion={cerrarSesion}
       />
 
       <main className={styles.contenido}>
@@ -57,6 +75,7 @@ function App() {
           <ListaComisiones
             comisiones={comisionesFiltradas}
             onInscribir={inscribirEstudiante}
+            sesion={sesion}
           />
         ) : (
           <SinResultados />
