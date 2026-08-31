@@ -24,7 +24,7 @@ function TarjetaComision({
       </div>
 
       <div className={styles.cupo}>
-        <span style={{color: `${lugaresDisponibles > 0 && lugaresDisponibles <= 3 && "red"}`}}>
+        <span style={{color: `${lugaresDisponibles > 0 && lugaresDisponibles <= 3 && "#dc2626"}`}}>
           {inscriptos}/{cupo}
         </span>
         <p>
